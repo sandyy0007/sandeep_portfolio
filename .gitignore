@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs
+.next/
+out/
+dist/
+build/
+
+# TypeScript incremental cache
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# Reference archives & local root resume copy (resume is served from public/assets/Sandeep_Resume.pdf)
+*.zip
+Sandeep (5).pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
