@@ -2,13 +2,19 @@
 
 import { Award, ExternalLink, FileText, Trophy } from "lucide-react";
 import { ACHIEVEMENTS } from "@/data/achievements";
+import { AchievementItem } from "@/types";
+import { CustomFieldItem } from "@/types/cms";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/Reveal";
 
-export function AchievementsSection() {
-  const featured = ACHIEVEMENTS.slice(0, 2);
-  const others = ACHIEVEMENTS.slice(2);
+export function AchievementsSection({
+  achievements = ACHIEVEMENTS,
+}: {
+  achievements?: (AchievementItem & { customFields?: CustomFieldItem[] })[];
+}) {
+  const featured = achievements.slice(0, 2);
+  const others = achievements.slice(2);
 
   return (
     <section id="achievements" className="py-16 md:py-24 border-t border-border">

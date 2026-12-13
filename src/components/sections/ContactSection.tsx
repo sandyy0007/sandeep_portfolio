@@ -3,10 +3,19 @@
 import { FormEvent, useState } from "react";
 import { CheckCircle2, ExternalLink, Mail, MapPin, Send } from "lucide-react";
 import { PROFILE, SOCIAL_LINKS } from "@/data/profile";
+import { SocialLinkItem } from "@/types/cms";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function ContactSection() {
+export function ContactSection({
+  email: contactEmail = PROFILE.email,
+  location: contactLocation = PROFILE.location,
+  socialLinks = SOCIAL_LINKS as unknown as SocialLinkItem[],
+}: {
+  email?: string;
+  location?: string;
+  socialLinks?: SocialLinkItem[];
+} = {}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -45,7 +54,7 @@ export function ContactSection() {
     const mailBody = encodeURIComponent(
       `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
     );
-    window.location.href = `mailto:${PROFILE.email}?subject=${mailSubject}&body=${mailBody}`;
+    window.location.href = `mailto:${contactEmail}?subject=${mailSubject}&body=${mailBody}`;
     setSubmitted(true);
   };
 
@@ -68,10 +77,10 @@ export function ContactSection() {
                 <div>
                   <p className="text-xs font-mono text-muted">Primary Email</p>
                   <a
-                    href={`mailto:${PROFILE.email}`}
+                    href={`mailto:${contactEmail}`}
                     className="text-sm sm:text-base font-medium text-heading hover:text-accent transition-colors"
                   >
-                    {PROFILE.email}
+                    {contactEmail}
                   </a>
                 </div>
               </div>
@@ -80,7 +89,7 @@ export function ContactSection() {
                 <MapPin className="w-5 h-5 text-accent mt-0.5 shrink-0" />
                 <div>
                   <p className="text-xs font-mono text-muted">Location</p>
-                  <p className="text-sm text-body">{PROFILE.location}</p>
+                  <p className="text-sm text-body">{contactLocation}</p>
                 </div>
               </div>
             </div>
@@ -90,7 +99,7 @@ export function ContactSection() {
                 Verified Profiles
               </h3>
               <div className="grid grid-cols-2 gap-2.5">
-                {SOCIAL_LINKS.map((link) => (
+                {socialLinks.map((link) => (
                   <a
                     key={link.name}
                     href={link.url}

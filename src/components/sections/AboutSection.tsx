@@ -7,10 +7,25 @@ import { PROFILE } from "@/data/profile";
 import { ENGINEERING_CAPABILITIES } from "@/data/skills";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { CustomFieldsDisplay } from "@/components/ui/CustomFieldsDisplay";
+import { CustomFieldItem, EngineeringCapabilityItem } from "@/types/cms";
 
 const CAPABILITY_ICONS = [Layers, Smartphone, Cpu];
 
-export function AboutSection() {
+export function AboutSection({
+  about = PROFILE.about,
+  capabilities = ENGINEERING_CAPABILITIES,
+  customFields,
+}: {
+  about?: {
+    summary: string;
+    philosophy: string;
+    problemSolving: string;
+    goals: string;
+  };
+  capabilities?: EngineeringCapabilityItem[];
+  customFields?: CustomFieldItem[];
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -28,18 +43,20 @@ export function AboutSection() {
           {/* Editorial Narrative */}
           <Reveal direction="right" className="lg:col-span-7 space-y-5">
             <div className="pl-5 border-l-2 border-accent/60 space-y-4 text-sm sm:text-base text-body leading-relaxed">
-              <p>{PROFILE.about.summary}</p>
-              <p>{PROFILE.about.philosophy}</p>
-              <p>{PROFILE.about.problemSolving}</p>
+              <p>{about.summary}</p>
+              <p>{about.philosophy}</p>
+              <p>{about.problemSolving}</p>
             </div>
 
             <div className="pt-2 flex items-start gap-3 text-sm text-body">
               <span className="mt-1.5 w-2 h-2 rounded-full bg-accent-lime shrink-0" />
               <p>
                 <span className="font-semibold text-heading">Career Focus: </span>
-                {PROFILE.about.goals}
+                {about.goals}
               </p>
             </div>
+
+            <CustomFieldsDisplay fields={customFields} />
           </Reveal>
 
           {/* Interactive Capability Rows */}
@@ -48,7 +65,7 @@ export function AboutSection() {
               Core Engineering Pillars
             </h3>
             <div className="divide-y divide-border border-y border-border">
-              {ENGINEERING_CAPABILITIES.map((cap, idx) => {
+              {capabilities.map((cap, idx) => {
                 const Icon = CAPABILITY_ICONS[idx % CAPABILITY_ICONS.length];
                 const isOpen = openIndex === idx;
                 return (

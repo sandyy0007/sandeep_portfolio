@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SKILL_CATEGORIES } from "@/data/skills";
+import { SKILL_CATEGORIES, SkillCategory } from "@/data/skills";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { CustomFieldsDisplay } from "@/components/ui/CustomFieldsDisplay";
+import { CustomFieldItem } from "@/types/cms";
 
 const MARQUEE_TECH = [
   "Java",
@@ -25,9 +27,14 @@ const MARQUEE_TECH = [
   "Tailwind CSS",
 ];
 
-export function SkillsSection() {
+export function SkillsSection({
+  categories = SKILL_CATEGORIES,
+}: {
+  categories?: (SkillCategory & { customFields?: CustomFieldItem[] })[];
+}) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeGroup = SKILL_CATEGORIES[activeIndex];
+  const activeGroup = categories[activeIndex] || categories[0];
+  if (!activeGroup) return null;
 
   return (
     <section id="skills" className="py-16 md:py-24 border-t border-border">
@@ -60,7 +67,7 @@ export function SkillsSection() {
         <Reveal delay={0.08}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-5 flex flex-wrap lg:flex-col gap-1.5">
-              {SKILL_CATEGORIES.map((group, idx) => {
+              {categories.map((group, idx) => {
                 const active = idx === activeIndex;
                 return (
                   <button
@@ -101,7 +108,7 @@ export function SkillsSection() {
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="text-xs font-mono uppercase tracking-wider text-accent">
                       Domain {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                      {String(SKILL_CATEGORIES.length).padStart(2, "0")}
+                      {String(categories.length).padStart(2, "0")}
                     </span>
                   </div>
                   <h3 className="text-2xl font-display font-semibold text-heading">
@@ -126,13 +133,14 @@ export function SkillsSection() {
                       </span>
                     ))}
                   </div>
+                  <CustomFieldsDisplay fields={activeGroup.customFields} />
                 </motion.div>
               </AnimatePresence>
 
               <div className="mt-8 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
                 <span>Click any domain to inspect tools &amp; frameworks</span>
                 <span className="font-mono text-body">
-                  {SKILL_CATEGORIES.reduce((acc, c) => acc + c.items.length, 0)} Verified Technologies
+                  {categories.reduce((acc, c) => acc + c.items.length, 0)} Verified Technologies
                 </span>
               </div>
             </div>

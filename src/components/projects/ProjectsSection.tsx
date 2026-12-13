@@ -14,19 +14,32 @@ import {
 } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { ProjectCaseStudy } from "@/types";
+import { CustomFieldItem } from "@/types/cms";
+import { CustomFieldsDisplay } from "@/components/ui/CustomFieldsDisplay";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 
 const CATEGORIES = ["All", "Full-Stack", "Mobile", "AI/ML", "Systems & Web"] as const;
 
-export function ProjectsSection() {
+type ProjectWithCustom = ProjectCaseStudy & {
+  imageUrl?: string | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  customFields?: CustomFieldItem[];
+};
+
+export function ProjectsSection({
+  projects = PROJECTS,
+}: {
+  projects?: ProjectWithCustom[];
+}) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
-  const [activeProject, setActiveProject] = useState<ProjectCaseStudy | null>(null);
+  const [activeProject, setActiveProject] = useState<ProjectWithCustom | null>(null);
 
   const filteredProjects =
     selectedCategory === "All"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === selectedCategory);
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
 
   const showFlagship = selectedCategory === "All" && filteredProjects.length > 0;
   const flagship = showFlagship ? filteredProjects[0] : null;
@@ -476,6 +489,8 @@ export function ProjectsSection() {
                     ))}
                   </div>
                 </div>
+
+                <CustomFieldsDisplay fields={activeProject.customFields} />
               </div>
 
               <div className="mt-8 pt-4 border-t border-border flex flex-wrap items-center gap-3">

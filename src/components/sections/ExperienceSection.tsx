@@ -4,13 +4,27 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Briefcase, ExternalLink, FileText } from "lucide-react";
 import { EXPERIENCE } from "@/data/experience";
+import { ExperienceItem } from "@/types";
+import { CustomFieldItem } from "@/types/cms";
+import { CustomFieldsDisplay } from "@/components/ui/CustomFieldsDisplay";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function ExperienceSection() {
-  const [selectedId, setSelectedId] = useState(EXPERIENCE[0].id);
-  const active = EXPERIENCE.find((e) => e.id === selectedId) || EXPERIENCE[0];
+type ExperienceWithCustom = ExperienceItem & {
+  employmentType?: string | null;
+  description?: string | null;
+  customFields?: CustomFieldItem[];
+};
+
+export function ExperienceSection({
+  experiences = EXPERIENCE,
+}: {
+  experiences?: ExperienceWithCustom[];
+}) {
+  const [selectedId, setSelectedId] = useState(experiences[0]?.id || "");
+  const active = experiences.find((e) => e.id === selectedId) || experiences[0];
+  if (!active) return null;
 
   return (
     <section id="experience" className="py-16 md:py-24 border-t border-border">
@@ -27,7 +41,7 @@ export function ExperienceSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left: Organization Selector List */}
             <div className="lg:col-span-5 flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0">
-              {EXPERIENCE.map((exp) => {
+              {experiences.map((exp) => {
                 const isSelected = exp.id === active.id;
                 return (
                   <button
@@ -115,6 +129,7 @@ export function ExperienceSection() {
                       </ul>
                     </div>
                   </div>
+                  <CustomFieldsDisplay fields={active.customFields} />
                 </motion.div>
               </AnimatePresence>
 

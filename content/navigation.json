@@ -1,0 +1,283 @@
+{
+  "sections": [
+    {
+      "id": "hero",
+      "key": "hero",
+      "label": "Hero",
+      "navLabel": "Home",
+      "href": "#home",
+      "isVisible": true,
+      "showInNav": true,
+      "displayOrder": 0,
+      "isCustom": false
+    },
+    {
+      "id": "about",
+      "key": "about",
+      "label": "About",
+      "navLabel": "About",
+      "href": "#about",
+      "isVisible": true,
+      "showInNav": true,
+      "displayOrder": 1,
+      "isCustom": false
+    },
+    {
+      "id": "skills",
+      "key": "skills",
+      "label": "Skills",
+      "navLabel": "Skills",
+      "href": "#skills",
+      "isVisible": true,
+      "showInNav": true,
+      "displayOrder": 2,
+      "isCustom": false
+    },
+    {
+      "id": "projects",
+      "key": "projects",
+      "label": "Projects",
+      "navLabel": "Projects",
+      "href": "#projects",
+      "isVisible": true,
+      "showInNav": true,
+      "displayOrder": 3,
+      "isCustom": false
+    },
+    {
+      "id": "experience",
+      "key": "experience",
+      "label": "Experience",
+      "navLabel": "Experience",
+      "href": "#experience",
+      "isVisible": true,
+      "showInNav": true,
+      "displayOrder": 4,
+      "isCustom": false
+    },
+    {
+      "id": "education",
+      "key": "education",
+      "label": "Education",
+      "navLabel": "Education",
+      "href": "#education",
+      "isVisible": true,
+      "showInNav": false,
+      "displayOrder": 5,
+      "isCustom": false
+    },
+    {
+      "id": "timeline",
+      "key": "timeline",
+      "label": "Timeline",
+      "navLabel": "Timeline",
+      "href": "#timeline",
+      "isVisible": true,
+      "showInNav": false,
+      "displayOrder": 6,
+      "isCustom": false
+    },
+    {
+      "id": "evidence",
+      "key": "evidence",
+      "label": "Certifications & Evidence",
+      "navLabel": "Evidence",
+      "href": "#evidence",
+      "isVisible": true,
+      "showInNav": true,
+      "displayOrder": 7,
+      "isCustom": false
+    },
+    {
+      "id": "achievements",
+      "key": "achievements",
+      "label": "Achievements",
+      "navLabel": "Achievements",
+      "href": "#achievements",
+      "isVisible": true,
+      "showInNav": false,
+      "displayOrder": 8,
+      "isCustom": false
+    },
+    {
+      "id": "research",
+      "key": "research",
+      "label": "Research Papers",
+      "navLabel": "Research",
+      "href": "#research",
+      "isVisible": true,
+      "showInNav": true,
+      "displayOrder": 9,
+      "isCustom": false
+    },
+    {
+      "id": "profiles",
+      "key": "profiles",
+      "label": "Coding Profiles",
+      "navLabel": "Profiles",
+      "href": "#profiles",
+      "isVisible": true,
+      "showInNav": false,
+      "displayOrder": 10,
+      "isCustom": false
+    },
+    {
+      "id": "resume",
+      "key": "resume",
+      "label": "Resume",
+      "navLabel": "Resume",
+      "href": "#resume",
+      "isVisible": true,
+      "showInNav": false,
+      "displayOrder": 11,
+      "isCustom": false
+    },
+    {
+      "id": "contact",
+      "key": "contact",
+      "label": "Contact",
+      "navLabel": "Contact",
+      "href": "#contact",
+      "isVisible": true,
+      "showInNav": true,
+      "displayOrder": 12,
+      "isCustom": false
+    }
+  ],
+  "timeline": [
+    {
+      "id": "tl-2023",
+      "date": "2023",
+      "title": "Started B.Tech in Computer Science & Engineering",
+      "subtitle": "Arya College of Engineering & IT, Jaipur (RTU)",
+      "type": "education",
+      "description": "Began undergraduate studies in CSE, building foundations in C, Java, DBMS, and Data Structures.",
+      "slug": "tl-2023",
+      "customFields": [],
+      "displayOrder": 0,
+      "publishStatus": "PUBLISHED"
+    },
+    {
+      "id": "tl-2025-oracle",
+      "date": "Mar – Jun 2025",
+      "title": "Oracle Certified Associate & Cloud Essentials",
+      "subtitle": "Oracle University (6 Certifications)",
+      "type": "achievement",
+      "description": "Earned MySQL Implementation Certified Associate and 5 Oracle Fusion Cloud / Navigator credentials.",
+      "slug": "tl-2025-oracle",
+      "customFields": [],
+      "displayOrder": 1,
+      "publishStatus": "PUBLISHED"
+    },
+    {
+      "id": "tl-2025-internships",
+      "date": "Apr – Nov 2025",
+      "title": "Full-Stack, Unity, C++, and AI/ML Internships",
+      "subtitle": "CODTECH • TechForce • CodeAlpha • AICTE/Shell/Edunet • Infosys Springboard",
+      "type": "internship",
+      "description": "Built Tree Species Classification CNN (MobileNetV2), Loan Eligibility Advisor (77.92% RF), Unity endless runner, and won IIT Bombay ANIMATE 2025 Consolation Prize.",
+      "slug": "tl-2025-internships",
+      "customFields": [],
+      "displayOrder": 2,
+      "publishStatus": "PUBLISHED"
+    },
+    {
+      "id": "tl-2025-nptel",
+      "date": "Jul – Dec 2025",
+      "title": "NPTEL Discipline Star Recognition",
+      "subtitle": "IIT Madras • 8 CSE & AI/Cloud Certifications",
+      "type": "achievement",
+      "description": "Awarded NPTEL Discipline Star after completing 50+ weeks of certified coursework (82% Cloud Computing, 79% Java).",
+      "slug": "tl-2025-nptel",
+      "customFields": [],
+      "displayOrder": 3,
+      "publishStatus": "PUBLISHED"
+    },
+    {
+      "id": "tl-2026-research",
+      "date": "2026",
+      "title": "First-Author AI & Systems Research Manuscripts",
+      "subtitle": "Mixed-Precision QAT • Cloud-Edge Scheduling • Quantum-Biomedical AI",
+      "type": "research",
+      "description": "Authored 3 full technical manuscripts with faculty mentors at ACEIT Jaipur.",
+      "slug": "tl-2026-research",
+      "customFields": [],
+      "displayOrder": 4,
+      "publishStatus": "PUBLISHED"
+    },
+    {
+      "id": "tl-2026-devops-da",
+      "date": "May – Jul 2026",
+      "title": "DevOps (AWS) & Data Analytics Internships",
+      "subtitle": "TEN Network • Codec Technologies (AICTE Approved)",
+      "type": "internship",
+      "description": "Deployed Dockerized web apps on AWS EC2 + S3 and earned Data Analytics LOR.",
+      "slug": "tl-2026-devops-da",
+      "customFields": [],
+      "displayOrder": 5,
+      "publishStatus": "PUBLISHED"
+    },
+    {
+      "id": "tl-2026-present",
+      "date": "Aug 2026 – Present",
+      "title": "Software Development Intern & Full-Stack Builder",
+      "subtitle": "Winners Creek (CnC LMS) • KaamSetu • PayTrack",
+      "type": "project",
+      "description": "Leading development on CnC/EEDI LMS (~80% production readiness) while shipping KaamSetu (18 modules, 100 tests) and PayTrack (Android APK/AAB, 129 tests).",
+      "slug": "tl-2026-present",
+      "customFields": [],
+      "displayOrder": 6,
+      "publishStatus": "PUBLISHED"
+    }
+  ],
+  "codingProfiles": [
+    {
+      "id": "github",
+      "slug": "github",
+      "platform": "GitHub",
+      "username": "@sandyy0007",
+      "profileUrl": "https://github.com/sandyy0007",
+      "badgeLabel": "Verified",
+      "statsSummary": null,
+      "customFields": [],
+      "displayOrder": 0,
+      "publishStatus": "PUBLISHED"
+    },
+    {
+      "id": "leetcode",
+      "slug": "leetcode",
+      "platform": "LeetCode",
+      "username": "sandeep0_007",
+      "profileUrl": "https://leetcode.com/u/sandeep0_007/",
+      "badgeLabel": "Verified",
+      "statsSummary": null,
+      "customFields": [],
+      "displayOrder": 1,
+      "publishStatus": "PUBLISHED"
+    },
+    {
+      "id": "geeksforgeeks",
+      "slug": "geeksforgeeks",
+      "platform": "GeeksforGeeks",
+      "username": "mrsandyy",
+      "profileUrl": "https://www.geeksforgeeks.org/profile/mrsandyy",
+      "badgeLabel": "Verified",
+      "statsSummary": null,
+      "customFields": [],
+      "displayOrder": 2,
+      "publishStatus": "PUBLISHED"
+    },
+    {
+      "id": "codolio",
+      "slug": "codolio",
+      "platform": "Codolio",
+      "username": "Sandy07",
+      "profileUrl": "https://codolio.com/profile/Sandy07",
+      "badgeLabel": "Verified",
+      "statsSummary": null,
+      "customFields": [],
+      "displayOrder": 3,
+      "publishStatus": "PUBLISHED"
+    }
+  ]
+}

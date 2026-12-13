@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
-const NAV_ITEMS = [
+const DEFAULT_NAV_ITEMS = [
   { label: "Home", href: "#home", icon: Home },
   { label: "About", href: "#about", icon: User },
   { label: "Skills", href: "#skills", icon: Code2 },
@@ -27,7 +27,33 @@ const NAV_ITEMS = [
   { label: "Contact", href: "#contact", icon: Mail },
 ];
 
-export function Navbar() {
+const ICON_MAP: Record<string, typeof Home> = {
+  "#home": Home,
+  "#about": User,
+  "#skills": Code2,
+  "#projects": FolderGit2,
+  "#experience": Briefcase,
+  "#evidence": Award,
+  "#research": BookOpen,
+  "#contact": Mail,
+};
+
+export function Navbar({
+  brandName = "Sandeep",
+  navLinks,
+}: {
+  brandName?: string;
+  navLinks?: { label: string; href: string }[];
+}) {
+  const NAV_ITEMS =
+    navLinks && navLinks.length > 0
+      ? navLinks.map((n) => ({
+          label: n.label,
+          href: n.href,
+          icon: ICON_MAP[n.href] || Code2,
+        }))
+      : DEFAULT_NAV_ITEMS;
+
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -76,7 +102,7 @@ export function Navbar() {
             href="#home"
             className="px-3 py-1.5 text-sm font-display font-semibold tracking-tight text-heading mr-1 hover:text-accent transition-colors"
           >
-            Sandeep<span className="text-accent">.</span>
+            {brandName}<span className="text-accent">.</span>
           </a>
           <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => {
@@ -118,7 +144,7 @@ export function Navbar() {
       >
         <div className="flex items-center justify-between px-4 h-14">
           <a href="#home" className="font-display font-semibold text-base text-heading">
-            Sandeep<span className="text-accent">.</span>
+            {brandName}<span className="text-accent">.</span>
           </a>
           <div className="flex items-center gap-2">
             <ThemeToggle />

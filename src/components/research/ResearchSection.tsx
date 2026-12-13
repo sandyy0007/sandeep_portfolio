@@ -2,10 +2,16 @@
 
 import { BookOpen, Download, FileText } from "lucide-react";
 import { RESEARCH_PAPERS } from "@/data/research";
+import { ResearchPaper } from "@/types";
+import { CustomFieldItem } from "@/types/cms";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/Reveal";
 
-export function ResearchSection() {
+export function ResearchSection({
+  papers = RESEARCH_PAPERS,
+}: {
+  papers?: (ResearchPaper & { customFields?: CustomFieldItem[] })[];
+}) {
   return (
     <section id="research" className="py-16 md:py-24 border-t border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,7 +24,7 @@ export function ResearchSection() {
         </Reveal>
 
         <StaggerContainer className="divide-y divide-border border-y border-border">
-          {RESEARCH_PAPERS.map((paper, idx) => (
+          {papers.map((paper, idx) => (
             <StaggerItem key={paper.id}>
               <article className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div className="lg:col-span-4 space-y-2">

@@ -1,0 +1,275 @@
+[
+  {
+    "id": "winners-creek",
+    "slug": "winners-creek",
+    "organization": "Winners Creek",
+    "role": "Software Development Intern",
+    "employmentType": null,
+    "domain": "Full-Stack Web & Mobile LMS",
+    "duration": "Aug 1, 2026 – Present",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true,
+    "location": "Remote / Jaipur",
+    "description": null,
+    "responsibilities": [
+      "Developing a full-stack Web and Mobile LMS (CnC / EEDI LMS) serving students, HODs, trainers, and administrators.",
+      "Leading technical development across Next.js 15 frontend and FastAPI + MongoDB + Redis backend.",
+      "Continuously resolving defects, optimizing database relationships, and driving ~80% production readiness."
+    ],
+    "technologies": [
+      "Next.js 15",
+      "React 19",
+      "FastAPI",
+      "MongoDB",
+      "Redis",
+      "AWS S3",
+      "TypeScript"
+    ],
+    "achievements": [
+      "Architected and stabilized core workflows across 56 MongoDB collections and 95 compound indexes.",
+      "Delivered quiz timer, offline-first sync, trainer profiles, and messaging modules."
+    ],
+    "evidencePath": null,
+    "verificationUrl": null,
+    "credentialId": null,
+    "verificationStatus": "self-reported",
+    "customFields": [],
+    "displayOrder": 0,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "ten-network",
+    "slug": "ten-network",
+    "organization": "The Entrepreneurship Network (TEN)",
+    "role": "DevOps with AWS Intern",
+    "employmentType": null,
+    "domain": "Cloud & DevOps",
+    "duration": "May 15, 2026 – Jul 2, 2026",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": false,
+    "location": "Virtual / Remote",
+    "description": null,
+    "responsibilities": [
+      "Deployed a production web application on AWS EC2 using Linux, Git, and Docker.",
+      "Integrated AWS S3 storage for static and media asset handling."
+    ],
+    "technologies": [
+      "AWS EC2",
+      "AWS S3",
+      "Docker",
+      "Linux",
+      "Git"
+    ],
+    "achievements": [
+      "Completed 45-day virtual DevOps internship deployment workflow."
+    ],
+    "evidencePath": "/evidence/internships/ten-devops-offer.pdf",
+    "verificationUrl": null,
+    "credentialId": "TEN/DEVOPS/1478",
+    "verificationStatus": "verified",
+    "customFields": [],
+    "displayOrder": 1,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "codec-technologies",
+    "slug": "codec-technologies",
+    "organization": "Codec Technologies Pvt. Ltd.",
+    "role": "Data Analytics Intern",
+    "employmentType": null,
+    "domain": "AICTE & ICAC Approved Internship",
+    "duration": "May 15, 2026 – Jun 30, 2026",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": false,
+    "location": "Virtual / Remote",
+    "description": null,
+    "responsibilities": [
+      "Completed 2-month AICTE & ICAC approved Data Analytics internship program.",
+      "Applied Python data analysis workflows and earned a Letter of Recommendation."
+    ],
+    "technologies": [
+      "Python",
+      "Data Analytics",
+      "Pandas"
+    ],
+    "achievements": [
+      "Awarded Internship Completion Certificate & Letter of Recommendation."
+    ],
+    "evidencePath": "/evidence/internships/codec-data-analytics.pdf",
+    "verificationUrl": null,
+    "credentialId": "CORPORATE6759d549ce59e1733940553",
+    "verificationStatus": "verified",
+    "customFields": [],
+    "displayOrder": 2,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "infosys-springboard",
+    "slug": "infosys-springboard",
+    "organization": "Infosys Springboard",
+    "role": "AI/ML Intern (Internship 6.0 B3)",
+    "employmentType": null,
+    "domain": "Artificial Intelligence & Machine Learning",
+    "duration": "Sep 15, 2025 – Nov 25, 2025",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": false,
+    "location": "Virtual",
+    "description": null,
+    "responsibilities": [
+      "Developed an AI-Powered Loan Eligibility Advisory System using Python and Pandas.",
+      "Evaluated classification models and achieved 77.92% accuracy with Random Forest."
+    ],
+    "technologies": [
+      "Python",
+      "Pandas",
+      "Scikit-learn",
+      "Random Forest"
+    ],
+    "achievements": [
+      "Verified completion certificate issued Jan 13, 2026 via Infosys Wingspan."
+    ],
+    "evidencePath": "/evidence/internships/infosys-springboard-aiml.pdf",
+    "verificationUrl": "https://verify.onwingspan.com",
+    "credentialId": null,
+    "verificationStatus": "verified",
+    "customFields": [],
+    "displayOrder": 3,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "aicte-shell-edunet",
+    "slug": "aicte-shell-edunet",
+    "organization": "AICTE, Shell India & Edunet Foundation",
+    "role": "AI & Data Analytics Intern (Skills4Future)",
+    "employmentType": null,
+    "domain": "Green Skills & Computer Vision",
+    "duration": "Jul 15, 2025 – Aug 16, 2025",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": false,
+    "location": "Virtual",
+    "description": null,
+    "responsibilities": [
+      "Completed 4-week virtual internship focused on AI and Data Analytics for Green Skills.",
+      "Built a MobileNetV2-based Tree Species Classification CNN from leaf images."
+    ],
+    "technologies": [
+      "Python",
+      "TensorFlow",
+      "MobileNetV2",
+      "Computer Vision"
+    ],
+    "achievements": [
+      "Delivered automated leaf-based tree species classifier."
+    ],
+    "evidencePath": "/evidence/internships/aicte-shell-edunet-ai.pdf",
+    "verificationUrl": null,
+    "credentialId": "STU681d87f865c221746765816",
+    "verificationStatus": "verified",
+    "customFields": [],
+    "displayOrder": 4,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "codealpha",
+    "slug": "codealpha",
+    "organization": "CodeAlpha",
+    "role": "C++ Programming Intern",
+    "employmentType": null,
+    "domain": "Systems & C++ Development",
+    "duration": "Jul 1, 2025 – Jul 30, 2025",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": false,
+    "location": "Virtual",
+    "description": null,
+    "responsibilities": [
+      "Implemented modular C++ applications including Banking System, Sudoku Solver, Login System, and CGPA Calculator."
+    ],
+    "technologies": [
+      "C++",
+      "OOP",
+      "File Handling"
+    ],
+    "achievements": [
+      "Earned Completion Certificate and Letter of Recommendation."
+    ],
+    "evidencePath": "/evidence/internships/codealpha-cpp.pdf",
+    "verificationUrl": null,
+    "credentialId": "CA/JU1/21321",
+    "verificationStatus": "verified",
+    "customFields": [],
+    "displayOrder": 5,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "techforce-academy",
+    "slug": "techforce-academy",
+    "organization": "TechForce Academy Australia",
+    "role": "Game Development Intern",
+    "employmentType": null,
+    "domain": "Game Programming with Unity",
+    "duration": "Jun 18, 2025 – Aug 13, 2025",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": false,
+    "location": "Arya College / Hybrid",
+    "description": null,
+    "responsibilities": [
+      "Developed an endless runner game using Unity and C#.",
+      "Implemented player movement physics, collision handling, and obstacle interactions."
+    ],
+    "technologies": [
+      "Unity",
+      "C#",
+      "Game Physics"
+    ],
+    "achievements": [
+      "Verified internship completion certificate (Code: CtAzJo)."
+    ],
+    "evidencePath": "/evidence/internships/techforce-unity.pdf",
+    "verificationUrl": null,
+    "credentialId": "CtAzJo",
+    "verificationStatus": "verified",
+    "customFields": [],
+    "displayOrder": 6,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "codtech",
+    "slug": "codtech",
+    "organization": "CODTECH IT Solutions",
+    "role": "Full Stack Web Development Intern",
+    "employmentType": null,
+    "domain": "Web Development",
+    "duration": "Apr 25, 2025 – Jun 25, 2025",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": false,
+    "location": "Virtual",
+    "description": null,
+    "responsibilities": [
+      "Completed 2-month Full Stack Web Development internship building responsive web modules."
+    ],
+    "technologies": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Full-Stack Web"
+    ],
+    "achievements": [
+      "Verified Certificate of Internship Experience (ID: CT08DK915)."
+    ],
+    "evidencePath": "/evidence/internships/codtech-fullstack.pdf",
+    "verificationUrl": null,
+    "credentialId": "CT08DK915",
+    "verificationStatus": "verified",
+    "customFields": [],
+    "displayOrder": 7,
+    "publishStatus": "PUBLISHED"
+  }
+]

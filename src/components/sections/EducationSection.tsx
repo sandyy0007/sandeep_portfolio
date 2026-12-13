@@ -2,12 +2,20 @@
 
 import { GraduationCap } from "lucide-react";
 import { EDUCATION } from "@/data/education";
+import { EducationItem } from "@/types";
+import { CustomFieldItem } from "@/types/cms";
+import { CustomFieldsDisplay } from "@/components/ui/CustomFieldsDisplay";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 
-export function EducationSection() {
-  const [btech, ...schools] = EDUCATION;
+export function EducationSection({
+  education = EDUCATION,
+}: {
+  education?: (EducationItem & { customFields?: CustomFieldItem[] })[];
+}) {
+  if (education.length === 0) return null;
+  const [btech, ...schools] = education;
 
   return (
     <section id="education" className="py-16 md:py-24 border-t border-border">
@@ -42,6 +50,7 @@ export function EducationSection() {
                   </li>
                 ))}
               </ul>
+              <CustomFieldsDisplay fields={btech.customFields} compact />
             </div>
 
             <div className="shrink-0 rounded-2xl border border-accent/30 bg-surface-alt px-6 py-5 text-center">

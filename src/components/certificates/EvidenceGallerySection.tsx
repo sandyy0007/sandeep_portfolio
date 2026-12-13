@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { EVIDENCE_ITEMS } from "@/data/certifications";
 import { EvidenceItem } from "@/types";
+import { CustomFieldItem } from "@/types/cms";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import { Reveal } from "@/components/ui/Reveal";
@@ -27,14 +28,18 @@ const CATEGORIES = [
   "NSS & Events",
 ] as const;
 
-export function EvidenceGallerySection() {
+export function EvidenceGallerySection({
+  items = EVIDENCE_ITEMS,
+}: {
+  items?: (EvidenceItem & { customFields?: CustomFieldItem[] })[];
+}) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [previewItem, setPreviewItem] = useState<EvidenceItem | null>(null);
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return EVIDENCE_ITEMS.filter((item) => {
+    return items.filter((item) => {
       const catMatch =
         selectedCategory === "All" || item.category === selectedCategory;
       const textMatch =
@@ -44,7 +49,7 @@ export function EvidenceGallerySection() {
         (item.credentialId && item.credentialId.toLowerCase().includes(q));
       return catMatch && textMatch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery, items]);
 
   return (
     <section id="evidence" className="py-16 md:py-24 border-t border-border">

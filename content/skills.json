@@ -1,0 +1,269 @@
+[
+  {
+    "id": "skill-1",
+    "slug": "programming-languages",
+    "category": "Programming Languages",
+    "summary": "Core languages for systems, DSA, backend services, and ML",
+    "items": [
+      {
+        "name": "Java",
+        "level": "Proficient"
+      },
+      {
+        "name": "JavaScript",
+        "level": "Proficient"
+      },
+      {
+        "name": "TypeScript",
+        "level": "Proficient"
+      },
+      {
+        "name": "Python",
+        "level": "Intermediate"
+      },
+      {
+        "name": "C",
+        "level": "Proficient"
+      },
+      {
+        "name": "C++",
+        "level": "DSA / Learning"
+      }
+    ],
+    "customFields": [],
+    "displayOrder": 0,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "skill-2",
+    "slug": "frontend-development",
+    "category": "Frontend Development",
+    "summary": "Modern component architectures, state management, and responsive UI",
+    "items": [
+      {
+        "name": "React.js"
+      },
+      {
+        "name": "Next.js 15"
+      },
+      {
+        "name": "Tailwind CSS"
+      },
+      {
+        "name": "HTML5 & CSS3"
+      },
+      {
+        "name": "Redux Toolkit"
+      },
+      {
+        "name": "Zustand"
+      },
+      {
+        "name": "TanStack Query"
+      },
+      {
+        "name": "Recharts"
+      }
+    ],
+    "customFields": [],
+    "displayOrder": 1,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "skill-3",
+    "slug": "backend-development",
+    "category": "Backend Development",
+    "summary": "RESTful APIs, async services, validation, and authentication",
+    "items": [
+      {
+        "name": "Node.js"
+      },
+      {
+        "name": "Express.js"
+      },
+      {
+        "name": "FastAPI"
+      },
+      {
+        "name": "Pydantic v2"
+      },
+      {
+        "name": "REST APIs"
+      },
+      {
+        "name": "Prisma ORM"
+      },
+      {
+        "name": "Motor (Async Mongo)"
+      },
+      {
+        "name": "Zod"
+      }
+    ],
+    "customFields": [],
+    "displayOrder": 2,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "skill-4",
+    "slug": "databases-caching",
+    "category": "Databases & Caching",
+    "summary": "Relational, document, and in-memory data modeling",
+    "items": [
+      {
+        "name": "PostgreSQL"
+      },
+      {
+        "name": "MongoDB"
+      },
+      {
+        "name": "Redis"
+      },
+      {
+        "name": "MySQL"
+      },
+      {
+        "name": "SQLite"
+      }
+    ],
+    "customFields": [],
+    "displayOrder": 3,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "skill-5",
+    "slug": "mobile-development",
+    "category": "Mobile Development",
+    "summary": "Cross-platform Android and offline-capable mobile experiences",
+    "items": [
+      {
+        "name": "React Native"
+      },
+      {
+        "name": "Expo"
+      },
+      {
+        "name": "Capacitor Android"
+      },
+      {
+        "name": "Offline-First Sync"
+      }
+    ],
+    "customFields": [],
+    "displayOrder": 4,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "skill-6",
+    "slug": "ai-machine-learning",
+    "category": "AI / Machine Learning",
+    "summary": "Deep learning, NLP, predictive modeling, and model compression",
+    "items": [
+      {
+        "name": "PyTorch"
+      },
+      {
+        "name": "TensorFlow / Keras"
+      },
+      {
+        "name": "Scikit-learn"
+      },
+      {
+        "name": "Pandas & NumPy"
+      },
+      {
+        "name": "CNN (MobileNetV2)"
+      },
+      {
+        "name": "Quantization-Aware Training"
+      },
+      {
+        "name": "TF-IDF & NLP"
+      }
+    ],
+    "customFields": [],
+    "displayOrder": 5,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "skill-7",
+    "slug": "cloud-devops",
+    "category": "Cloud & DevOps",
+    "summary": "Containerization, cloud compute/storage, and CI/CD deployment",
+    "items": [
+      {
+        "name": "AWS EC2"
+      },
+      {
+        "name": "AWS S3"
+      },
+      {
+        "name": "Docker"
+      },
+      {
+        "name": "Linux"
+      },
+      {
+        "name": "Vercel"
+      },
+      {
+        "name": "Render"
+      }
+    ],
+    "customFields": [],
+    "displayOrder": 6,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "skill-8",
+    "slug": "developer-tools-testing",
+    "category": "Developer Tools & Testing",
+    "summary": "Version control, automated testing, and engineering workflows",
+    "items": [
+      {
+        "name": "Git & GitHub"
+      },
+      {
+        "name": "Vitest"
+      },
+      {
+        "name": "Playwright"
+      },
+      {
+        "name": "Docker Compose"
+      },
+      {
+        "name": "Unity & C#"
+      }
+    ],
+    "customFields": [],
+    "displayOrder": 7,
+    "publishStatus": "PUBLISHED"
+  },
+  {
+    "id": "skill-9",
+    "slug": "core-computer-science",
+    "category": "Core Computer Science",
+    "summary": "Foundations applied in systems design and competitive coding",
+    "items": [
+      {
+        "name": "Data Structures & Algorithms"
+      },
+      {
+        "name": "DBMS"
+      },
+      {
+        "name": "Operating Systems"
+      },
+      {
+        "name": "Computer Networks"
+      },
+      {
+        "name": "RBAC & Security"
+      }
+    ],
+    "customFields": [],
+    "displayOrder": 8,
+    "publishStatus": "PUBLISHED"
+  }
+]

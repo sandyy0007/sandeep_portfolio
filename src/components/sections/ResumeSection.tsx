@@ -6,7 +6,11 @@ import { PROFILE } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function ResumeSection() {
+export function ResumeSection({
+  resumePdfPath = PROFILE.resumePdfPath,
+}: {
+  resumePdfPath?: string;
+}) {
   const [showViewer, setShowViewer] = useState(false);
 
   return (
@@ -60,7 +64,7 @@ export function ResumeSection() {
                 </button>
 
                 <a
-                  href={PROFILE.resumePdfPath}
+                  href={resumePdfPath}
                   download="Sandeep_Resume.pdf"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium hover:opacity-90 transition-opacity"
                 >
@@ -73,7 +77,7 @@ export function ResumeSection() {
             {showViewer && (
               <div className="mt-6 pt-6 border-t border-border">
                 <iframe
-                  src={PROFILE.resumePdfPath}
+                  src={resumePdfPath}
                   title="Sandeep Resume PDF"
                   className="w-full h-[640px] rounded-xl border border-border bg-white"
                 />

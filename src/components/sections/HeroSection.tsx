@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { Typewriter } from "@/components/ui/Typewriter";
 
-const DESIGNATIONS = [
+const DEFAULT_DESIGNATIONS = [
   "Software Developer",
   "Full Stack Developer",
   "Web Developer",
@@ -13,17 +13,32 @@ const DESIGNATIONS = [
   "Open to Work",
   "Computer Science Engineer",
   "AI/ML Enthusiast",
-] as const;
+];
 
-export function HeroSection() {
+export function HeroSection({
+  name = PROFILE.name,
+  profileImage = PROFILE.profileImage,
+  designations = DEFAULT_DESIGNATIONS,
+}: {
+  name?: string;
+  profileImage?: string;
+  designations?: string[];
+}) {
   const prefersReduced = useReducedMotion();
+  const safeImage =
+    (profileImage.startsWith("https://") ||
+      profileImage.startsWith("http://") ||
+      profileImage.startsWith("/")) &&
+    !/['"()\\\n\r]/.test(profileImage)
+      ? profileImage
+      : PROFILE.profileImage;
 
   return (
     <section
       id="home"
       className="relative h-screen min-h-[600px] w-full flex flex-col items-center justify-center overflow-hidden"
       style={{
-        backgroundImage: `url('${PROFILE.profileImage}')`,
+        backgroundImage: `url('${safeImage}')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -43,12 +58,12 @@ export function HeroSection() {
         className="relative z-10 px-4 sm:px-6 text-center max-w-4xl mx-auto flex flex-col items-center justify-center"
       >
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-bold tracking-tight text-white drop-shadow-sm">
-          I am {PROFILE.name}
+          I am {name}
         </h1>
 
         <p className="mt-4 sm:mt-5 min-h-[2.5rem] sm:min-h-[3.25rem] flex items-center justify-center text-xl sm:text-3xl md:text-4xl font-medium text-white/95 tracking-tight">
           <Typewriter
-            strings={DESIGNATIONS}
+            strings={designations.length > 0 ? designations : DEFAULT_DESIGNATIONS}
             cursorClassName="bg-white"
           />
         </p>
