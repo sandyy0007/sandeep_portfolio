@@ -291,7 +291,7 @@
     "subtitle": "Random Forest Creditworthiness Prediction System",
     "category": "AI/ML",
     "featured": false,
-    "overview": "An AI-powered loan eligibility advisory system developed during Infosys Springboard Internship 6.0 (B3) to predict applicant approval likelihood.",
+    "overview": "A machine learning loan eligibility prediction system developed during Infosys Springboard Internship 6.0 (B3) to estimate applicant approval likelihood.",
     "problemStatement": "Manual preliminary loan screening is time-consuming and inconsistent across multi-factor applicant profiles.",
     "proposedSolution": "Built a structured tabular ML pipeline using Pandas preprocessing and a Random Forest classifier, achieving 77.92% accuracy.",
     "architecture": [

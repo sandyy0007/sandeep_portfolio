@@ -62,11 +62,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     duration: "Sep 15, 2025 – Nov 25, 2025",
     location: "Virtual",
     responsibilities: [
-      "Developed an AI-Powered Loan Eligibility Advisory System using Python and Pandas.",
+      "Developed a Loan Eligibility Advisory System using Python and Pandas.",
       "Evaluated classification models and achieved 77.92% accuracy with Random Forest.",
     ],
     technologies: ["Python", "Pandas", "Scikit-learn", "Random Forest"],
-    achievements: ["Verified completion certificate issued Jan 13, 2026 via Infosys Wingspan."],
+    achievements: ["Completion certificate issued Jan 13, 2026 via Infosys Wingspan."],
     evidencePath: "/evidence/internships/infosys-springboard-aiml.pdf",
     verificationUrl: "https://verify.onwingspan.com",
     verificationStatus: "verified",

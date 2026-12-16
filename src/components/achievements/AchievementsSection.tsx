@@ -21,9 +21,9 @@ export function AchievementsSection({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="Recognition"
-            title="Achievements & Milestones"
-            description="Academic honors, national competition awards, competitive programming milestones, teaching impact, and leadership."
+            eyebrow="Honors & Awards"
+            title="Achievements"
+            description="Academic honors, competition awards, competitive programming milestones, teaching, and leadership."
           />
         </Reveal>
 
@@ -60,7 +60,7 @@ export function AchievementsSection({
                         className="inline-flex items-center gap-1.5 text-accent hover:underline font-medium"
                       >
                         <FileText className="w-3.5 h-3.5" />
-                        View Proof
+                        View Certificate
                       </a>
                     )}
                     {ach.verificationUrl && (
@@ -112,7 +112,7 @@ export function AchievementsSection({
                         className="inline-flex items-center gap-1 text-accent hover:underline"
                       >
                         <FileText className="w-3.5 h-3.5" />
-                        Proof
+                        Certificate
                       </a>
                     )}
                     {ach.verificationUrl && (

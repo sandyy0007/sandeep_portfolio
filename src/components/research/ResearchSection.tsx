@@ -17,9 +17,9 @@ export function ResearchSection({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="Research & Manuscripts"
-            title="Research Papers"
-            description="First-author technical manuscripts authored with Computer Science faculty at Arya College of Engineering & IT, Jaipur."
+            eyebrow="Publications"
+            title="Research & Publications"
+            description="Technical manuscripts authored with Computer Science faculty at Arya College of Engineering & IT, Jaipur."
           />
         </Reveal>
 

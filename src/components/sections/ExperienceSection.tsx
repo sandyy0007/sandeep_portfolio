@@ -31,9 +31,9 @@ export function ExperienceSection({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="Experience"
-            title="Internships & Industrial Training"
-            description="Interactive role explorer—select an engagement to inspect responsibilities, tech stack, and verified offer/completion documents."
+            eyebrow="Work History"
+            title="Experience"
+            description="Internships and training across full-stack development, cloud infrastructure, data analytics, and machine learning."
           />
         </Reveal>
 

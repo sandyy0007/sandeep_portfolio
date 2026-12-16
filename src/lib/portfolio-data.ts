@@ -1,3 +1,5 @@
+import fs from "fs/promises";
+import path from "path";
 import { unstable_cache } from "next/cache";
 import { readContentJson } from "@/lib/github-storage";
 import { NavigationFile } from "@/lib/json-cms";
@@ -22,6 +24,7 @@ import {
 import {
   CustomFieldItem,
   CustomSectionData,
+  HeroSlideshowImage,
   SectionSettingData,
   SiteProfileData,
 } from "@/types/cms";
@@ -105,6 +108,7 @@ export function getFallbackPortfolioData(): PublicPortfolioData {
         "Computer Science Engineer",
         "AI/ML Enthusiast",
       ],
+      heroSlideshowImages: [],
       domains: [...PROFILE.domains],
       socialLinks: SOCIAL_LINKS.map((s) => ({ ...s })),
       engineeringCapabilities: ENGINEERING_CAPABILITIES.map((c) => ({ ...c })),
@@ -162,7 +166,12 @@ async function fetchPortfolioFromContent(): Promise<PublicPortfolioData> {
       customSectionsJson,
     ] = await Promise.all([
       readContentJson<Omit<SiteProfileData, "heroDesignations">>("profile.json"),
-      readContentJson<{ name: string; profileImage: string; designations: string[] }>("hero.json"),
+      readContentJson<{
+        name: string;
+        profileImage: string;
+        designations: string[];
+        slideshowImages?: HeroSlideshowImage[];
+      }>("hero.json"),
       readContentJson<NavigationFile>("navigation.json"),
       readContentJson<Record<string, unknown>[]>("skills.json"),
       readContentJson<Record<string, unknown>[]>("projects.json"),
@@ -174,12 +183,29 @@ async function fetchPortfolioFromContent(): Promise<PublicPortfolioData> {
       readContentJson<CustomSectionData[]>("custom-sections.json"),
     ]);
 
+    let slideshowImages = heroJson.slideshowImages;
+    if (slideshowImages === undefined) {
+      try {
+        const localHeroRaw = await fs.readFile(
+          path.join(process.cwd(), "content", "hero.json"),
+          "utf-8"
+        );
+        const localHero = JSON.parse(localHeroRaw) as {
+          slideshowImages?: HeroSlideshowImage[];
+        };
+        slideshowImages = localHero.slideshowImages || [];
+      } catch {
+        slideshowImages = [];
+      }
+    }
+
     return {
       profile: {
         ...profileJson,
         name: heroJson.name || profileJson.name,
         profileImage: heroJson.profileImage || profileJson.profileImage,
         heroDesignations: heroJson.designations || [],
+        heroSlideshowImages: slideshowImages,
         customFields: profileJson.customFields || [],
       },
       sections: [...(navJson.sections || DEFAULT_SECTIONS)].sort(

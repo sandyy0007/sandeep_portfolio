@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Loader2, Plus, Trash2, Upload } from "lucide-react";
 import { useAdminToast } from "@/components/admin/AdminShell";
 import { CustomFieldsEditor } from "@/components/admin/CustomFieldsEditor";
-import { SiteProfileData } from "@/types/cms";
+import { HeroSlideshowImage, SiteProfileData } from "@/types/cms";
+import { MAX_MEDIA_SIZE_BYTES } from "@/lib/media-validation";
 
 export function ProfileEditor({ mode }: { mode: "profile" | "hero" | "about" }) {
   const { notify } = useAdminToast();
   const [profile, setProfile] = useState<SiteProfileData | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [manualSlideUrl, setManualSlideUrl] = useState("");
 
   useEffect(() => {
     (async () => {
@@ -304,6 +308,250 @@ export function ProfileEditor({ mode }: { mode: "profile" | "hero" | "about" }) 
               }
               className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white font-mono"
             />
+          </div>
+
+          {/* Hero Slideshow Images Manager */}
+          <div className="pt-4 border-t border-slate-800 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-semibold text-white">
+                  Hero Slideshow Images
+                </h3>
+                <p className="text-xs text-slate-400">
+                  Non-cropping slideshow (5s fade in → 3s hold → 5s fade out). Falls back to Hero Background Image when empty.
+                </p>
+              </div>
+              <label className="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white shrink-0">
+                <Upload className="w-3.5 h-3.5" />
+                {uploadProgress || "Upload Images"}
+                <input
+                  type="file"
+                  multiple
+                  accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
+                  disabled={Boolean(uploadProgress)}
+                  className="hidden"
+                  onChange={async (e) => {
+                    const files = Array.from(e.target.files || []);
+                    e.target.value = "";
+                    if (files.length === 0) return;
+
+                    setUploadError(null);
+                    const allowed = new Set([
+                      "image/jpeg",
+                      "image/png",
+                      "image/webp",
+                      "image/gif",
+                      "image/svg+xml",
+                    ]);
+
+                    const uploadedSlides: HeroSlideshowImage[] = [];
+                    for (let i = 0; i < files.length; i++) {
+                      const file = files[i];
+                      if (!allowed.has(file.type)) {
+                        setUploadError(
+                          `Unsupported image type for "${file.name}". Allowed: JPEG, PNG, WebP, GIF, SVG.`
+                        );
+                        continue;
+                      }
+                      if (file.size <= 0 || file.size > MAX_MEDIA_SIZE_BYTES) {
+                        setUploadError(
+                          `"${file.name}" exceeds the 10 MB size limit.`
+                        );
+                        continue;
+                      }
+
+                      setUploadProgress(`Uploading ${i + 1}/${files.length}...`);
+                      try {
+                        const fd = new FormData();
+                        fd.append("file", file);
+                        fd.append("category", "hero");
+                        const res = await fetch("/api/admin/media", {
+                          method: "POST",
+                          body: fd,
+                        });
+                        const data = await res.json();
+                        if (!res.ok) {
+                          throw new Error(data.error || `Failed to upload ${file.name}`);
+                        }
+                        uploadedSlides.push({
+                          id: `hero-slide-${Date.now()}-${i}`,
+                          url: data.asset.url,
+                          filename: data.asset.filename,
+                          enabled: true,
+                          order: (profile.heroSlideshowImages?.length || 0) + uploadedSlides.length,
+                        });
+                      } catch (err) {
+                        setUploadError(
+                          err instanceof Error ? err.message : "Upload failed"
+                        );
+                      }
+                    }
+
+                    setUploadProgress(null);
+                    if (uploadedSlides.length > 0) {
+                      setProfile((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              heroSlideshowImages: [
+                                ...(prev.heroSlideshowImages || []),
+                                ...uploadedSlides,
+                              ].map((img, idx) => ({ ...img, order: idx })),
+                            }
+                          : prev
+                      );
+                      notify(
+                        `Uploaded ${uploadedSlides.length} image(s). Click Save Changes to publish.`
+                      );
+                    }
+                  }}
+                />
+              </label>
+            </div>
+
+            {uploadError && (
+              <p className="text-xs text-rose-300 bg-rose-950/50 border border-rose-800 rounded-lg px-3 py-2">
+                {uploadError}
+              </p>
+            )}
+
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={manualSlideUrl}
+                onChange={(e) => setManualSlideUrl(e.target.value)}
+                placeholder="Or paste image URL (e.g. /uploads/hero/sandy1.png or https://...)"
+                className="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const trimmed = manualSlideUrl.trim();
+                  if (!trimmed) return;
+                  if (
+                    !trimmed.startsWith("/") &&
+                    !trimmed.startsWith("https://") &&
+                    !trimmed.startsWith("http://")
+                  ) {
+                    setUploadError("URL must start with /, https://, or http://");
+                    return;
+                  }
+                  setUploadError(null);
+                  const filename = trimmed.split("/").pop() || "hero-image";
+                  const current = profile.heroSlideshowImages || [];
+                  setProfile({
+                    ...profile,
+                    heroSlideshowImages: [
+                      ...current,
+                      {
+                        id: `hero-slide-${Date.now()}`,
+                        url: trimmed,
+                        filename,
+                        enabled: true,
+                        order: current.length,
+                      },
+                    ],
+                  });
+                  setManualSlideUrl("");
+                }}
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white shrink-0"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add URL
+              </button>
+            </div>
+
+            {(profile.heroSlideshowImages || []).length === 0 ? (
+              <p className="text-xs text-slate-500 italic py-2">
+                No slideshow images configured. Hero falls back to the Hero Background Image above.
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                {(profile.heroSlideshowImages || []).map((slide, idx, arr) => (
+                  <div
+                    key={slide.id}
+                    className="rounded-xl border border-slate-800 bg-slate-950 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-20 h-14 rounded-lg bg-black border border-slate-800 overflow-hidden flex items-center justify-center shrink-0">
+                        <img
+                          src={slide.url}
+                          alt={slide.filename}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-white truncate">
+                          #{idx + 1} · {slide.filename}
+                        </p>
+                        <p className="text-[11px] font-mono text-slate-500 truncate max-w-xs sm:max-w-sm">
+                          {slide.url}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <label className="inline-flex items-center gap-1.5 text-xs text-slate-300 mr-1">
+                        <input
+                          type="checkbox"
+                          checked={slide.enabled}
+                          onChange={(e) => {
+                            const next = [...arr];
+                            next[idx] = { ...next[idx], enabled: e.target.checked };
+                            setProfile({ ...profile, heroSlideshowImages: next });
+                          }}
+                        />
+                        Enabled
+                      </label>
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => {
+                          const next = [...arr];
+                          [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                          setProfile({
+                            ...profile,
+                            heroSlideshowImages: next.map((x, i) => ({ ...x, order: i })),
+                          });
+                        }}
+                        className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white disabled:opacity-30"
+                        title="Move up"
+                      >
+                        <ArrowUp className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === arr.length - 1}
+                        onClick={() => {
+                          const next = [...arr];
+                          [next[idx], next[idx + 1]] = [next[idx + 1], next[idx]];
+                          setProfile({
+                            ...profile,
+                            heroSlideshowImages: next.map((x, i) => ({ ...x, order: i })),
+                          });
+                        }}
+                        className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white disabled:opacity-30"
+                        title="Move down"
+                      >
+                        <ArrowDown className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = arr
+                            .filter((_, i) => i !== idx)
+                            .map((x, i) => ({ ...x, order: i }));
+                          setProfile({ ...profile, heroSlideshowImages: next });
+                        }}
+                        className="p-1.5 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-600 hover:text-white"
+                        title="Remove image"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

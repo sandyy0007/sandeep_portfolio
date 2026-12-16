@@ -41,9 +41,9 @@ export function SkillsSection({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="Technical Stack"
-            title="Skills & Engineering Domains"
-            description="Interactive domain explorer—select a layer to inspect tools used in production systems, internships, and research."
+            eyebrow="Skills"
+            title="Technical Skills"
+            description="Languages, frameworks, databases, cloud tools, and computer science fundamentals used in projects and internships."
           />
         </Reveal>
 
@@ -138,9 +138,9 @@ export function SkillsSection({
               </AnimatePresence>
 
               <div className="mt-8 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-                <span>Click any domain to inspect tools &amp; frameworks</span>
+                <span>Select a category to view tools and frameworks</span>
                 <span className="font-mono text-body">
-                  {categories.reduce((acc, c) => acc + c.items.length, 0)} Verified Technologies
+                  {categories.reduce((acc, c) => acc + c.items.length, 0)} Technologies
                 </span>
               </div>
             </div>

@@ -33,9 +33,9 @@ export function AboutSection({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="About Me"
-            title="Engineering Mindset & Journey"
-            description="Combining strong computer science fundamentals with hands-on full-stack, mobile, cloud, and applied AI execution."
+            eyebrow="About"
+            title="Background & Focus"
+            description="B.Tech Computer Science & Engineering student focused on Full Stack Development, APIs, Databases, and Applied Machine Learning."
           />
         </Reveal>
 
@@ -62,7 +62,7 @@ export function AboutSection({
           {/* Interactive Capability Rows */}
           <Reveal direction="left" delay={0.08} className="lg:col-span-5">
             <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">
-              Core Engineering Pillars
+              Core Technical Areas
             </h3>
             <div className="divide-y divide-border border-y border-border">
               {capabilities.map((cap, idx) => {

@@ -51,9 +51,9 @@ export function ProjectsSection({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="Featured Work"
-            title="Engineering Projects & Case Studies"
-            description="Selected full-stack platforms, mobile applications, and AI/ML systems—presented with architecture, individual vs. team contribution, and repository links."
+            eyebrow="Work"
+            title="Projects"
+            description="Full-stack web applications, mobile apps, and machine learning projects with architecture details and source repositories."
           />
         </Reveal>
 
@@ -94,7 +94,7 @@ export function ProjectsSection({
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-accent text-white">
                       <Sparkles className="w-3 h-3" />
-                      Flagship Project
+                      Featured Project
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-accent-soft text-accent border border-accent/25">
                       {flagship.category}

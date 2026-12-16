@@ -17,7 +17,7 @@ export function Footer({
           TypeScript, Tailwind CSS &amp; Framer Motion.
         </p>
         <p className="font-mono flex items-center gap-1.5">
-          <span>Verified Portfolio · {location}</span>
+          <span>{location}</span>
           <Link
             href={adminHref("/login")}
             aria-label="Manage portfolio"

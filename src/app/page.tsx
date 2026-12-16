@@ -49,6 +49,7 @@ export default async function HomePage() {
             name={portfolio.profile.name}
             profileImage={portfolio.profile.profileImage}
             designations={portfolio.profile.heroDesignations}
+            slideshowImages={portfolio.profile.heroSlideshowImages}
           />
         );
       case "about":

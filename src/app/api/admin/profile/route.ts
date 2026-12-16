@@ -7,12 +7,13 @@ import {
 } from "@/lib/github-storage";
 import { revalidatePortfolio } from "@/lib/revalidate";
 import { siteProfileSchema } from "@/lib/validation";
-import { SiteProfileData } from "@/types/cms";
+import { HeroSlideshowImage, SiteProfileData } from "@/types/cms";
 
 interface HeroJson {
   name: string;
   profileImage: string;
   designations: string[];
+  slideshowImages?: HeroSlideshowImage[];
 }
 
 export async function GET() {
@@ -28,6 +29,7 @@ export async function GET() {
     profile: {
       ...profileJson,
       heroDesignations: heroJson.designations || [],
+      heroSlideshowImages: heroJson.slideshowImages || [],
     },
   });
 }
@@ -49,7 +51,7 @@ export async function PUT(request: Request) {
     );
   }
 
-  const { heroDesignations, ...profileRest } = parsed.data;
+  const { heroDesignations, heroSlideshowImages, ...profileRest } = parsed.data;
   const cleanProfile = {
     ...profileRest,
     altEmail: profileRest.altEmail || null,
@@ -58,6 +60,10 @@ export async function PUT(request: Request) {
     name: parsed.data.name,
     profileImage: parsed.data.profileImage,
     designations: heroDesignations,
+    slideshowImages: (heroSlideshowImages || []).map((img, idx) => ({
+      ...img,
+      order: idx,
+    })),
   };
 
   try {
@@ -77,6 +83,7 @@ export async function PUT(request: Request) {
       profile: {
         ...cleanProfile,
         heroDesignations,
+        heroSlideshowImages: cleanHero.slideshowImages,
       },
     });
   } catch (err) {

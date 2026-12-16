@@ -9,5 +9,21 @@
     "Open to Work",
     "Computer Science Engineer",
     "AI/ML Enthusiast"
+  ],
+  "slideshowImages": [
+    {
+      "id": "hero-slide-1",
+      "url": "/uploads/hero/sandy1.png",
+      "filename": "sandy1.png",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "hero-slide-2",
+      "url": "/uploads/hero/sandy2.png",
+      "filename": "sandy2.png",
+      "enabled": true,
+      "order": 1
+    }
   ]
 }

@@ -42,6 +42,14 @@ export interface EngineeringCapabilityItem {
   details: string[];
 }
 
+export interface HeroSlideshowImage {
+  id: string;
+  url: string;
+  filename: string;
+  enabled: boolean;
+  order: number;
+}
+
 export interface SiteProfileData {
   name: string;
   role: string;
@@ -57,6 +65,7 @@ export interface SiteProfileData {
   aboutProblemSolving: string;
   aboutGoals: string;
   heroDesignations: string[];
+  heroSlideshowImages?: HeroSlideshowImage[];
   domains: string[];
   socialLinks: SocialLinkItem[];
   engineeringCapabilities: EngineeringCapabilityItem[];

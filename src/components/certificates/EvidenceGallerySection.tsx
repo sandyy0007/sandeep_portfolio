@@ -15,7 +15,6 @@ import { EVIDENCE_ITEMS } from "@/data/certifications";
 import { EvidenceItem } from "@/types";
 import { CustomFieldItem } from "@/types/cms";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import { Reveal } from "@/components/ui/Reveal";
 
 const CATEGORIES = [
@@ -56,9 +55,9 @@ export function EvidenceGallerySection({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="Credentials & Proof"
-            title="Certifications & Evidence Gallery"
-            description="Searchable credential ledger of verified NPTEL, Oracle, Google, Cisco, Internship, and Award documents. Preview PDFs/images inline or download originals."
+            eyebrow="Credentials"
+            title="Certifications"
+            description="Certificates from NPTEL, Oracle, Google, Cisco, and internships. Preview or download documents."
           />
         </Reveal>
 
@@ -119,7 +118,6 @@ export function EvidenceGallerySection({
                   <h3 className="text-sm sm:text-base font-display font-semibold text-heading">
                     {item.title}
                   </h3>
-                  <VerificationBadge status={item.verificationStatus} />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">

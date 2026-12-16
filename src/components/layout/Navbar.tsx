@@ -19,11 +19,11 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 const DEFAULT_NAV_ITEMS = [
   { label: "Home", href: "#home", icon: Home },
   { label: "About", href: "#about", icon: User },
-  { label: "Skills", href: "#skills", icon: Code2 },
+  { label: "Technical Skills", href: "#skills", icon: Code2 },
   { label: "Projects", href: "#projects", icon: FolderGit2 },
   { label: "Experience", href: "#experience", icon: Briefcase },
-  { label: "Evidence", href: "#evidence", icon: Award },
-  { label: "Research", href: "#research", icon: BookOpen },
+  { label: "Certifications", href: "#evidence", icon: Award },
+  { label: "Research & Publications", href: "#research", icon: BookOpen },
   { label: "Contact", href: "#contact", icon: Mail },
 ];
 

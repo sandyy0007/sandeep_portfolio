@@ -67,6 +67,19 @@ export const changePasswordSchema = z
     path: ["confirmPassword"],
   });
 
+export const heroSlideshowImageSchema = z.object({
+  id: z.string().min(1).max(100),
+  url: z
+    .string()
+    .trim()
+    .min(1)
+    .max(500)
+    .refine(isSafeHttpOrRelativeUrl, "URL must start with https://, http://, or /"),
+  filename: z.string().trim().min(1).max(200),
+  enabled: z.boolean().default(true),
+  order: z.number().int().min(0),
+});
+
 export const siteProfileSchema = z.object({
   name: z.string().trim().min(1).max(120),
   role: z.string().trim().min(1).max(200),
@@ -82,6 +95,7 @@ export const siteProfileSchema = z.object({
   aboutProblemSolving: z.string().trim().min(1).max(3000),
   aboutGoals: z.string().trim().min(1).max(3000),
   heroDesignations: z.array(z.string().trim().min(1).max(120)),
+  heroSlideshowImages: z.array(heroSlideshowImageSchema).optional().default([]),
   domains: z.array(z.string().trim().min(1).max(120)),
   socialLinks: z.array(
     z.object({

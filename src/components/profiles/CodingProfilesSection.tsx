@@ -29,9 +29,9 @@ export function CodingProfilesSection({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="Developer Footprint"
-            title="Coding Profiles & Live Telemetry"
-            description="Real-time or verified cached statistics from GitHub and LeetCode, alongside verified competitive coding profiles."
+            eyebrow="Developer Profiles"
+            title="Coding Profiles"
+            description="GitHub and LeetCode statistics alongside competitive programming profiles."
           />
         </Reveal>
 
